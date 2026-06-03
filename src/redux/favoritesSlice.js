@@ -8,7 +8,17 @@ const favoritesSlice = createSlice({
   name: "favorites",
   initialState,
   reducers: {
-   
+    toggleFavorite: (state, action) => {
+      const existingIndex = state.favoriterecipes.findIndex(
+        (recipe) => recipe.idFood === action.payload.idFood
+      );
+
+      if (existingIndex >= 0) {
+        state.favoriterecipes.splice(existingIndex, 1);
+      } else {
+        state.favoriterecipes.push(action.payload);
+      }
+    },
   },
 });
 
