@@ -18,7 +18,7 @@ export default function FavoriteScreen() {
   const navigation = useNavigation();
 
   const favoriteRecipesList = useSelector(
-    (state) => state.favorites?.favoriterecipes || []
+    (state) => state.favorites?.favoriterecipes || [],
   );
 
   const renderItem = ({ item }) => (
@@ -65,7 +65,9 @@ export default function FavoriteScreen() {
 
       <FlatList
         data={favoriteRecipesList}
-        keyExtractor={(item, index) => item.idC?.toString() || item.idFood?.toString() || index.toString()}
+        keyExtractor={(item, index) =>
+          item.idC?.toString() || item.idFood?.toString() || index.toString()
+        }
         renderItem={renderItem}
         contentContainerStyle={styles.listContentContainer}
         showsVerticalScrollIndicator={false}

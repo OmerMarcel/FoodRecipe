@@ -10,7 +10,7 @@ const favoritesSlice = createSlice({
   reducers: {
     toggleFavorite: (state, action) => {
       const existingIndex = state.favoriterecipes.findIndex(
-        (recipe) => recipe.idFood === action.payload.idFood
+        (recipe) => recipe.idFood === action.payload.idFood,
       );
 
       if (existingIndex >= 0) {
